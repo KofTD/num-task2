@@ -40,20 +40,18 @@ table1(const grid::UniformGrid<T>& grid, const spline::CubicSpline<T>& spline)
   const auto sep = buildSeparatorFromList({ 8, 12, 12, 14, 14, 14, 14 });
   std::println("Table 1");
   std::println("{}", sep);
-  std::println(
-    "| {:^6} | {:^10} | {:^10} | {:^12} | {:^12} | {:^12} | {:^12} |",
-    "i",
-    "x_{i-1}",
-    "x_i",
-    "a_i",
-    "b_i",
-    "c_i",
-    "d_i");
+  std::println("| {:^6} | {:^10} | {:^10} | {:^12} | {:^12} | {:^12} | {:^12} |",
+               "i",
+               "x_{i-1}",
+               "x_i",
+               "a_i",
+               "b_i",
+               "c_i",
+               "d_i");
   std::println("{}", sep);
 
   for (auto&& [i, row] :
-       sv::zip(grid.regionRange(), spline.a, spline.b, spline.c, spline.d) |
-         sv::enumerate) {
+       sv::zip(grid.regionRange(), spline.a, spline.b, spline.c, spline.d) | sv::enumerate) {
     auto&& [region, a, b, c, d] = row;
     auto&& [xl, xr] = region;
     std::println("| {:^6} | {:>10.6f} | {:>10.6f} | {:>12.6f} | {:>12.6f} | "
@@ -83,30 +81,27 @@ table2(const grid::UniformGrid<T>& grid,
        Func3&& second_derivative,
        U multiplier = 10U)
 {
-  const grid::UniformGrid control_grid(
-    grid.start(), grid.end(), grid.nodes() * multiplier - 2);
+  const grid::UniformGrid control_grid = grid.refined(multiplier);
 
   const spline::Derivative der(spline);
   const spline::SecondDerivative sder(spline);
 
-  const auto sep2 =
-    buildSeparatorFromList({ 6, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14 });
+  const auto sep2 = buildSeparatorFromList({ 6, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14 });
   std::println("Table 2");
   std::println("{}", sep2);
-  std::println(
-    "| {:^4} | {:^12} | {:^12} | {:^12} | {:^12} | {:^12} | {:^12} | {:^12} "
-    "| {:^12} | {:^12} | {:^12} |",
-    "j",
-    "x_j",
-    "F(x_j)",
-    "S(x_j)",
-    "F-S",
-    "F'(x_j)",
-    "S'(x_j)",
-    "F'-S'",
-    "F''(x_j)",
-    "S''(x_j)",
-    "F''-S''");
+  std::println("| {:^4} | {:^12} | {:^12} | {:^12} | {:^12} | {:^12} | {:^12} | {:^12} "
+               "| {:^12} | {:^12} | {:^12} |",
+               "j",
+               "x_j",
+               "F(x_j)",
+               "S(x_j)",
+               "F-S",
+               "F'(x_j)",
+               "S'(x_j)",
+               "F'-S'",
+               "F''(x_j)",
+               "S''(x_j)",
+               "F''-S''");
   std::println("{}", sep2);
 
   T max_err = 0.0;

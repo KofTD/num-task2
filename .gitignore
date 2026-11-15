@@ -3,6 +3,8 @@ build*/
 *.txt
 *.fish
 *.pdf
+*.ods
+*.xlsx
 __pycache__/
 .venv
 subprojects/
